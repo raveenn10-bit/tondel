@@ -1,5 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
+import { HeroSection } from "@/components/hero/HeroSection";
+import { FullCataloguePreview } from "@/components/home/FullCataloguePreview";
 import { StorefrontV2 } from "@/components/home/StorefrontV2";
 import { CategoryNav } from "@/components/home/CategoryNav";
 import { ProductSection } from "@/components/home/ProductSection";
@@ -19,6 +21,7 @@ export default function HomePage() {
   return (
     <StorefrontV2>
     <div className="min-h-screen bg-[#f5f7fb]">
+      <HeroSection />
       <PaymentOptions />
       <CategoryNav />
       <ProductSection title="Featured deals" subtitle="Popular tech selected for value, performance and everyday use." viewAllLink="/shop" products={getFeaturedProducts()} />
@@ -66,6 +69,7 @@ export default function HomePage() {
       <ProductSection title="Audio & power essentials" subtitle="Headphones, speakers, fast chargers and durable cables." viewAllLink="/category/audio" products={audio} />
       <ProductSection title="Home appliances" subtitle="Practical everyday appliances for a smarter home." viewAllLink="/category/home-appliances" products={appliances} />
       <ProductSection title="Special offers" subtitle="Limited-time value offers and selected price reductions." viewAllLink="/offers" products={getSpecialOffers()} />
+      <FullCataloguePreview />
       <BusinessBenefits />
       <WhatsAppSupportBanner />
     </div>
