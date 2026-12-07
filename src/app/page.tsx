@@ -1,13 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import { HeroSection } from "@/components/hero/HeroSection";
+import { StorefrontV2 } from "@/components/home/StorefrontV2";
 import { CategoryNav } from "@/components/home/CategoryNav";
 import { ProductSection } from "@/components/home/ProductSection";
 import { BusinessBenefits } from "@/components/home/BusinessBenefits";
 import { WhatsAppSupportBanner } from "@/components/home/WhatsAppSupportBanner";
 import { CampaignBanners, PaymentOptions } from "@/components/home/CampaignBanners";
 import { ScrollStory } from "@/components/home/ScrollStory";
-import { FullCataloguePreview } from "@/components/home/FullCataloguePreview";
 import { OfficialBrandsMarquee } from "@/components/home/OfficialBrandsMarquee";
 import { getFeaturedProducts, getNewArrivals, getProductsByCategory, getSpecialOffers } from "@/data/products";
 
@@ -18,11 +17,10 @@ export default function HomePage() {
   const appliances = getProductsByCategory("home-appliances");
   const laptops = getProductsByCategory("laptops");
   return (
+    <StorefrontV2>
     <div className="min-h-screen bg-[#f5f7fb]">
-      <HeroSection />
       <PaymentOptions />
       <CategoryNav />
-      <FullCataloguePreview />
       <ProductSection title="Featured deals" subtitle="Popular tech selected for value, performance and everyday use." viewAllLink="/shop" products={getFeaturedProducts()} />
       <section aria-label="Selected device promotion" className="bg-[#f5f7fb] px-4 py-4 sm:px-7 sm:py-6">
         <Link href="/offers" className="group relative mx-auto block aspect-[3/1] w-full max-w-[1384px] overflow-hidden rounded-2xl shadow-[0_14px_38px_rgba(70,16,113,.16)] ring-1 ring-violet-900/10 sm:rounded-3xl">
@@ -71,5 +69,6 @@ export default function HomePage() {
       <BusinessBenefits />
       <WhatsAppSupportBanner />
     </div>
+    </StorefrontV2>
   );
 }
