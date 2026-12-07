@@ -5,7 +5,7 @@ import Image from "next/image";
 import { ArrowRight, Check, Search, X } from "lucide-react";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { catalogueDepartments, catalogueSeriesCount } from "@/data/catalogue";
-import { siteConfig } from "@/data/site-config";
+import Link from "next/link";
 
 export default function CataloguePage() {
   const [query, setQuery] = useState("");
@@ -22,8 +22,6 @@ export default function CataloguePage() {
     );
   }, [normalizedQuery]);
 
-  const whatsappLink = (department: string) =>
-    `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(`Hello TONDEL! I would like availability and pricing for products in ${department}.`)}`;
 
   return (
     <main className="min-h-screen bg-[#f4f6fb] pb-28 md:pb-16">
@@ -70,7 +68,7 @@ export default function CataloguePage() {
                     </div>
                   </details>
 
-                  <a href={whatsappLink(department.title)} target="_blank" rel="noreferrer" className="mt-4 flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 text-xs font-black text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-[#20bd5a]"><WhatsAppIcon className="h-5 w-5" /> Check price &amp; availability</a>
+                  <Link href={"/?mode=wholesale&department="+encodeURIComponent(department.slug)+"#tondel-inquiry"} className="mt-4 flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 text-xs font-black text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-[#20bd5a]"><WhatsAppIcon className="h-5 w-5" /> Prepare wholesale quotation</Link>
                 </div>
               </article>
             ))}
