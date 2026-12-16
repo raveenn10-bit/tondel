@@ -13,7 +13,7 @@ export function FloatingWhatsApp() {
   )}`;
 
   return (
-    <div className="fixed bottom-[82px] right-4 z-30 flex items-end gap-3 sm:bottom-6 sm:right-6 sm:z-50 group">
+    <div className="fixed bottom-[68px] left-4 z-30 flex items-end gap-3 sm:bottom-6 sm:left-auto sm:right-6 sm:z-50 group">
       {/* Interactive Tooltip bubble */}
       {showTooltip && (
         <div className="hidden sm:flex items-center gap-2 bg-slate-900 border border-emerald-500/30 text-white text-xs px-3.5 py-2 rounded-2xl shadow-xl shadow-black/40 animate-bounce">

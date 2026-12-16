@@ -32,12 +32,14 @@ export function Footer() {
     setDone(true);
   };
   return (
-    <footer className="mt-auto bg-[#0b1220] text-slate-300">
+    <footer className="mt-auto bg-[#111214] text-slate-300">
       <div className="h-1 bg-gradient-to-r from-[#3d0c1a] via-[#8e1f3e] to-[#3d0c1a]" />
       <div className="mx-auto grid max-w-[1384px] gap-10 px-4 pb-10 pt-12 sm:px-7 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.3fr]">
         <div>
           <div className="relative h-12 w-44 rounded bg-white p-1.5"><Image src="/images/logo-horizontal.png" alt="TONDEL.LK" fill className="object-contain p-1.5" /></div>
-          <ul className="mt-5 space-y-3 text-[13px]">
+          <p className="mt-5 text-[15px] font-semibold text-white">Got any Queries? Call Us!</p>
+          <a href={`tel:${siteConfig.displayPhone.replace(/\s/g, "")}`} className="mt-1 block text-[26px] font-bold tracking-tight text-white hover:text-rose-300">{siteConfig.displayPhone}</a>
+          <ul className="mt-4 space-y-3 text-[13px]">
             <li className="flex gap-2.5"><Phone className="mt-0.5 h-4 w-4 shrink-0 text-blue-400" /><span>{siteConfig.displayPhone}<span className="block text-xs text-slate-500">Wholesale: {siteConfig.secondaryPhone}</span></span></li>
             <li className="flex gap-2.5"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-blue-400" />{siteConfig.address}</li>
             <li><a href={`https://wa.me/${siteConfig.whatsappNumber}`} className="flex gap-2.5 hover:text-white"><MessageCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#25D366]" />WhatsApp Chat</a></li>

@@ -1,69 +1,31 @@
 "use client";
 
-import React from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { ChevronUp, Heart, ShoppingCart } from "lucide-react";
 import { useCart } from "@/context/CartContext";
-import { Home, LayoutGrid, ShoppingCart, Tags, TicketPercent } from "lucide-react";
+import { useWishlist } from "@/context/WishlistContext";
 
 export function MobileBottomNav() {
-  const pathname = usePathname();
   const { totalCount: cartCount, setIsCartDrawerOpen } = useCart();
-
-  const navItems = [
-    { label: "Home", href: "/", icon: Home },
-    { label: "Category", href: "/shop", icon: LayoutGrid },
-    { label: "Today's Offer", href: "/offers", icon: TicketPercent, featured: true },
-    { label: "Brands", href: "/shop#brands", icon: Tags },
-  ];
+  const { totalCount: wishCount } = useWishlist();
+  const [top, setTop] = useState(false);
+  useEffect(() => {
+    const on = () => setTop(window.scrollY > 600);
+    on(); window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, []);
+  const badge = (n: number) => <span className="absolute -right-2 -top-1.5 grid h-4 min-w-4 place-items-center rounded-full bg-[#8e1f3e] px-1 text-[9px] font-bold text-white">{n}</span>;
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 px-1 pb-[max(.45rem,env(safe-area-inset-bottom))] pt-2 shadow-[0_-8px_26px_rgba(15,23,42,.12)] backdrop-blur-xl md:hidden">
-      <div className="flex items-end justify-around">
-        {navItems.map((item) => {
-          const Icon = item.icon;
-          const isActive = pathname === item.href;
-
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`relative flex min-w-[62px] flex-col items-center justify-center rounded-xl p-1 transition-all ${
-                isActive
-                  ? "font-bold text-violet-800"
-                  : "text-slate-600"
-              }`}
-            >
-              <div className={`relative grid place-items-center ${item.featured ? "-mt-5 h-12 w-16 rounded-2xl bg-gradient-to-br from-orange-400 to-rose-600 text-white shadow-lg" : "h-7"}`}>
-                <Icon className={`${item.featured ? "h-6 w-6" : "h-6 w-6"}`} />
-              </div>
-              <span className={`mt-1 text-[10px] font-bold tracking-tight ${item.featured ? "text-rose-700" : ""}`}>
-                {item.label}
-              </span>
-            </Link>
-          );
-        })}
-
-        {/* Cart Trigger */}
-        <button
-          onClick={() => setIsCartDrawerOpen(true)}
-          className="relative flex min-w-[62px] flex-col items-center justify-center rounded-xl p-1 text-slate-600 transition active:scale-95"
-          aria-label="Open Cart"
-        >
-          <div className="relative">
-            <ShoppingCart className="h-6 w-6 text-violet-800" />
-            {cartCount > 0 && (
-              <span className="absolute -right-2 -top-2 grid h-5 min-w-5 place-items-center rounded-full bg-rose-600 px-1 text-[9px] font-bold text-white">
-                {cartCount}
-              </span>
-            )}
-          </div>
-          <span className="mt-1 text-[10px] font-bold tracking-tight text-slate-700">
-            Cart
-          </span>
-        </button>
-
-      </div>
-    </div>
+    <>
+      <button aria-label="Back to top" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className={`fixed bottom-[72px] right-4 z-30 grid h-10 w-10 place-items-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-md transition md:bottom-6 md:right-24 ${top ? "opacity-100" : "pointer-events-none opacity-0"}`}><ChevronUp className="h-5 w-5" /></button>
+      <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white pb-[env(safe-area-inset-bottom)] md:hidden" aria-label="Quick links">
+        <div className="mx-auto flex h-[56px] max-w-sm items-center justify-around">
+          <Link href="/wishlist" className="flex flex-col items-center text-[11px] font-medium text-slate-700"><span className="relative"><Heart className="h-[22px] w-[22px]" strokeWidth={1.6} />{badge(wishCount)}</span>Wishlist</Link>
+          <button onClick={() => setIsCartDrawerOpen(true)} aria-label="Open cart" className="flex flex-col items-center text-[11px] font-medium text-slate-700"><span className="relative"><ShoppingCart className="h-[22px] w-[22px]" strokeWidth={1.6} />{badge(cartCount)}</span>Cart</button>
+        </div>
+      </nav>
+    </>
   );
 }

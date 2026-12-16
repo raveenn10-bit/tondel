@@ -24,12 +24,12 @@ export function HeroArea() {
     return () => window.clearInterval(id);
   }, []);
   return (
-    <section className="px-4 pt-4 sm:px-7 lg:pt-0">
+    <section className="px-3 pt-3 sm:px-7 lg:pt-0">
       <div className="mx-auto flex max-w-[1384px] gap-5">
         <aside className="hidden w-[260px] shrink-0 border border-t-0 border-slate-200 bg-white py-2 lg:block" aria-label="Categories">
           {storeNavCategories.map((c) => <Link key={c.label} href={c.href} className="flex items-center gap-3 px-5 py-[9px] text-[13px] text-slate-700 hover:bg-slate-50 hover:text-blue-700"><CategoryIcon name={c.icon} className="h-[18px] w-[18px] text-slate-500" />{c.label}</Link>)}
         </aside>
-        <div className="relative min-w-0 flex-1 overflow-hidden rounded-md bg-slate-900 lg:mt-5" aria-roledescription="carousel">
+        <div className="relative min-w-0 flex-1 overflow-hidden rounded-xl bg-slate-900 lg:mt-5" aria-roledescription="carousel">
           <div className="relative aspect-[16/9] sm:aspect-[2.35/1]">
             {slides.map((s, idx) => (
               <div key={s.title} className={`absolute inset-0 transition-opacity duration-700 ${idx === i ? "opacity-100" : "pointer-events-none opacity-0"}`} aria-hidden={idx !== i}>
@@ -63,9 +63,11 @@ const trust = [
 
 export function TrustBadges() {
   return (
-    <section className="px-4 py-6 sm:px-7">
-      <div className="mx-auto grid max-w-[1384px] grid-cols-2 gap-px overflow-hidden rounded-md border border-slate-200 bg-slate-200 md:grid-cols-5">
-        {trust.map(([Icon, t, d]) => <div key={t} className="flex items-center gap-3 bg-white p-4 last:col-span-2 md:last:col-span-1"><Icon className="h-9 w-9 shrink-0 text-blue-700" strokeWidth={1.4} /><div><b className="block text-[13px] font-bold text-slate-900">{t}</b><span className="text-[11px] text-slate-500">{d}</span></div></div>)}
+    <section className="px-3 py-4 sm:px-7 sm:py-6">
+      <div className="mx-auto max-w-[1384px] rounded-xl border border-slate-200 bg-white">
+        <div className="scrollbar-none flex snap-x snap-mandatory overflow-x-auto md:grid md:grid-cols-5">
+          {trust.map(([Icon, t, d]) => <div key={t} className="flex w-1/2 shrink-0 snap-start items-center gap-3 px-4 py-4 md:w-auto md:border-r md:border-slate-100 md:last:border-0"><Icon className="h-9 w-9 shrink-0 text-[#8e1f3e]" strokeWidth={1.4} /><div><b className="block text-[13px] font-semibold leading-4 text-slate-900">{t}</b><span className="mt-0.5 block text-[11px] text-slate-500">{d}</span></div></div>)}
+        </div>
       </div>
     </section>
   );
@@ -92,14 +94,14 @@ const tiles = [
 
 export function TrendingCategories() {
   return (
-    <section className="px-4 py-6 sm:px-7">
+    <section className="px-3 py-7 sm:px-7 sm:py-10">
       <div className="mx-auto max-w-[1384px]">
-        <SectionTitle title="Top Trending Categories" href="/catalogue" />
-        <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8">
+        <SectionTitle title="Top Trending Categories" />
+        <div className="scrollbar-none -mx-3 flex snap-x snap-mandatory gap-3 overflow-x-auto px-3 sm:mx-0 sm:px-0 lg:grid lg:grid-cols-8 lg:gap-5 lg:overflow-visible">
           {tiles.map(([name, href, img]) => (
-            <Link key={name} href={href} className="group flex flex-col items-center rounded-md border border-slate-200 bg-white p-3 text-center transition hover:border-blue-600 hover:shadow-md">
-              <span className="relative block aspect-square w-full overflow-hidden rounded-full bg-slate-50"><Image src={img} alt="" fill className="object-cover transition duration-500 group-hover:scale-110" sizes="120px" /></span>
-              <span className="mt-2 line-clamp-2 text-[12px] font-semibold leading-4 text-slate-800 group-hover:text-blue-700">{name}</span>
+            <Link key={name} href={href} className="group flex w-[38%] shrink-0 snap-start flex-col items-center text-center sm:w-[22%] lg:w-auto">
+              <span className="relative block aspect-square w-full overflow-hidden rounded-full bg-[#f1f1f3] ring-1 ring-slate-100 transition group-hover:ring-2 group-hover:ring-[#8e1f3e]"><Image src={img} alt="" fill className="object-cover transition duration-500 group-hover:scale-110" sizes="(max-width:640px) 40vw, 160px" /></span>
+              <span className="mt-2.5 line-clamp-2 text-[13px] font-semibold leading-4 text-slate-800 group-hover:text-[#8e1f3e]">{name}</span>
             </Link>
           ))}
         </div>
@@ -108,10 +110,25 @@ export function TrendingCategories() {
   );
 }
 
+export function HeroPromos() {
+  const items = [
+    ["/images/banners/tondel-audio-campaign.webp", "Headphones and speakers", "/category/audio"],
+    ["/images/banners/tondel-appliance-campaign.webp", "Home appliances", "/category/home-appliances"],
+    ["/images/banners/tondel-ai-electronics.webp", "All electronics", "/shop"],
+  ] as const;
+  return (
+    <section className="px-3 pt-3 sm:px-7 sm:pt-5">
+      <div className="mx-auto grid max-w-[1384px] gap-3 md:grid-cols-3 md:gap-5">
+        {items.map(([src, alt, href]) => <Link key={src} href={href} className="group relative block aspect-[16/8] overflow-hidden rounded-xl"><Image src={src} alt={alt} fill className="object-cover transition duration-500 group-hover:scale-[1.03]" sizes="(max-width:768px) 100vw, 33vw" /></Link>)}
+      </div>
+    </section>
+  );
+}
+
 export function WideBanner({ src, alt, href }: { src: string; alt: string; href: string }) {
   return (
-    <section className="px-4 py-4 sm:px-7">
-      <Link href={href} className="group relative mx-auto block aspect-[3/1] max-w-[1384px] overflow-hidden rounded-md">
+    <section className="px-3 py-3 sm:px-7 sm:py-4">
+      <Link href={href} className="group relative mx-auto block aspect-[3/1] max-w-[1384px] overflow-hidden rounded-xl">
         <Image src={src} alt={alt} fill className="object-cover transition duration-500 group-hover:scale-[1.02]" sizes="(max-width:1440px) 100vw, 1384px" />
       </Link>
     </section>
@@ -127,15 +144,15 @@ const catBanners = [
 
 export function CategoryBanners() {
   return (
-    <section className="px-4 py-6 sm:px-7">
-      <div className="mx-auto grid max-w-[1384px] grid-cols-2 gap-4 lg:grid-cols-4">
+    <section className="px-3 py-6 sm:px-7">
+      <div className="mx-auto grid max-w-[1384px] grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
         {catBanners.map(([t, href, img, bg]) => {
           const dark = bg === "bg-slate-900";
           return (
-            <Link key={t} href={href} className={`group relative flex aspect-[4/3] overflow-hidden rounded-md ${bg}`}>
+            <Link key={t} href={href} className={`group relative flex aspect-[2.2/1] overflow-hidden rounded-xl sm:aspect-[4/3] ${bg}`}>
               <Image src={img} alt="" fill className="object-cover object-right transition duration-500 group-hover:scale-105" sizes="(max-width:1024px) 50vw, 340px" />
               <div className={`absolute inset-0 ${dark ? "bg-gradient-to-r from-black/70 to-transparent" : "bg-gradient-to-r from-white/85 via-white/40 to-transparent"}`} />
-              <div className={`relative flex flex-col justify-end p-4 sm:p-5 ${dark ? "text-white" : "text-slate-900"}`}><b className="text-lg font-extrabold sm:text-xl">{t}</b><span className="mt-1 text-[12px] font-semibold text-blue-600 group-hover:underline">Shop Now →</span></div>
+              <div className={`relative flex flex-col justify-end p-4 sm:p-5 ${dark ? "text-white" : "text-slate-900"}`}><b className="text-lg font-extrabold sm:text-xl">{t}</b><span className="mt-1 w-fit rounded-md bg-[#8e1f3e] px-3 py-1.5 text-[11px] font-semibold uppercase text-white">View More</span></div>
             </Link>
           );
         })}
@@ -146,11 +163,11 @@ export function CategoryBanners() {
 
 export function OurBrands() {
   return (
-    <section className="px-4 py-6 sm:px-7">
+    <section className="px-3 py-8 sm:px-7 sm:py-10">
       <div className="mx-auto max-w-[1384px]">
         <SectionTitle title="Our Brands" />
-        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-md border border-slate-200 bg-slate-200 sm:grid-cols-4 lg:grid-cols-6">
-          {brands.filter((b) => b.logo).map((b) => <Link key={b.slug} href={`/brand/${b.slug}`} className="grid h-24 place-items-center bg-white p-5 transition hover:opacity-80" title={b.name}><Image src={b.logo as string} alt={b.name} width={120} height={48} className="max-h-10 w-auto object-contain" /></Link>)}
+        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-4 lg:grid-cols-6">
+          {brands.filter((b) => b.logo).map((b) => <Link key={b.slug} href={`/brand/${b.slug}`} className="grid h-[68px] place-items-center rounded-lg bg-[#f1f1f3] px-6 py-4 opacity-60 grayscale transition hover:opacity-100 hover:grayscale-0 sm:h-24" title={b.name}><Image src={b.logo as string} alt={b.name} width={120} height={48} className="max-h-9 w-auto object-contain" /></Link>)}
         </div>
       </div>
     </section>
@@ -167,8 +184,8 @@ const why = [
 
 export function WhyChoose() {
   return (
-    <section className="px-4 py-8 sm:px-7">
-      <div className="mx-auto max-w-[1384px] rounded-md bg-[#4a1020] bg-[url(/images/textures/maroon.webp)] bg-cover bg-center p-6 sm:p-10">
+    <section className="px-3 py-8 sm:px-7">
+      <div className="mx-auto max-w-[1384px] rounded-xl bg-[#4a1020] bg-[url(/images/textures/maroon.webp)] bg-cover bg-center p-6 sm:p-10">
         <h2 className="text-center text-xl font-extrabold text-white sm:text-2xl">Why Choose <span className="text-rose-300">TONDEL.LK</span></h2>
         <div className="mt-7 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-5">
           {why.map(([Icon, t, d]) => <div key={t} className="text-center"><span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-white/10 text-rose-200 ring-1 ring-white/15"><Icon className="h-7 w-7" strokeWidth={1.5} /></span><b className="mt-3 block text-sm font-bold text-white">{t}</b><p className="mt-1 text-[12px] leading-5 text-rose-50/75">{d}</p></div>)}

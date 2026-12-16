@@ -26,24 +26,25 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 bg-white shadow-[0_1px_0_rgba(15,23,42,.08)]">
-      <div className="mx-auto flex h-[78px] max-w-[1440px] items-center gap-4 px-4 sm:px-7 lg:gap-8">
+      <div className="mx-auto relative flex h-[60px] max-w-[1440px] md:h-[78px] items-center gap-4 px-4 sm:px-7 lg:gap-8">
         <button onClick={() => setOpen(true)} className="-ml-1 grid h-10 w-10 place-items-center text-slate-800 lg:hidden" aria-label="Open menu"><Menu className="h-6 w-6" /></button>
-        <Link href="/?mode=retail" className="relative h-11 w-32 shrink-0 sm:w-44"><Image src="/images/logo-horizontal.png" alt="TONDEL.LK" fill priority className="object-contain object-left" /></Link>
+        <Link href="/?mode=retail" className="relative h-10 w-32 shrink-0 max-md:absolute max-md:left-1/2 max-md:-translate-x-1/2 sm:w-44 md:h-11"><Image src="/images/logo-horizontal.png" alt="TONDEL.LK" fill priority className="object-contain object-left" /></Link>
         <form onSubmit={submit} className="relative hidden flex-1 md:block">
           <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search for products" className="h-[46px] w-full rounded-full border-2 border-slate-200 bg-white pl-5 pr-14 text-sm text-slate-900 outline-none transition focus:border-blue-700" />
           <button aria-label="Search" className="absolute right-1 top-1 grid h-[38px] w-[38px] place-items-center rounded-full bg-blue-700 text-white hover:bg-blue-800"><Search className="h-[18px] w-[18px]" /></button>
         </form>
         <div className="ml-auto flex items-center gap-1 sm:gap-4">
           <a href="/?account=1" className="hidden items-center gap-2 text-[13px] font-semibold text-slate-800 hover:text-blue-700 lg:flex"><UserRound className="h-6 w-6" strokeWidth={1.5} /><span className="leading-4">Sign in<span className="block text-[11px] font-normal text-slate-500">Create an Account</span></span></a>
-          <Link href="/wishlist" className="relative grid h-10 w-10 place-items-center text-slate-800 hover:text-blue-700" aria-label="Wishlist"><Heart className="h-6 w-6" strokeWidth={1.5} /><b className="absolute right-0 top-0 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-blue-700 px-1 text-[10px] text-white">{wishlistCount}</b></Link>
-          <button onClick={() => setIsCartDrawerOpen(true)} className="flex items-center gap-2.5 text-left text-slate-800 hover:text-blue-700" aria-label="Open cart">
+          <a href="/?account=1" aria-label="My account" className="grid h-10 w-10 place-items-center text-slate-800 md:hidden"><UserRound className="h-6 w-6" strokeWidth={1.5} /></a>
+          <Link href="/wishlist" className="relative max-md:hidden grid h-10 w-10 place-items-center text-slate-800 hover:text-blue-700" aria-label="Wishlist"><Heart className="h-6 w-6" strokeWidth={1.5} /><b className="absolute right-0 top-0 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-blue-700 px-1 text-[10px] text-white">{wishlistCount}</b></Link>
+          <button onClick={() => setIsCartDrawerOpen(true)} className="flex items-center gap-2.5 max-md:hidden text-left text-slate-800 hover:text-blue-700" aria-label="Open cart">
             <span className="relative grid h-10 w-10 place-items-center"><ShoppingBasket className="h-6 w-6" strokeWidth={1.5} /><b className="absolute right-0 top-0 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-blue-700 px-1 text-[10px] text-white">{totalCount}</b></span>
             <span className="hidden text-[11px] leading-4 text-slate-500 sm:block">{totalCount} items<b className="block text-[13px] font-bold text-slate-900">{formatPrice(subtotal || 0, "LKR")}</b></span>
           </button>
         </div>
       </div>
 
-      <div className="border-t border-slate-100 bg-blue-700 text-white">
+      <div className="bg-[#fbf1f3] text-white md:border-t md:border-slate-100 md:bg-blue-700">
         <div className="mx-auto hidden h-12 max-w-[1440px] items-center px-7 lg:flex">
           <div className="group relative h-full w-[260px] shrink-0">
             <button className="flex h-full w-full items-center gap-3 bg-blue-900 px-5 text-sm font-bold"><Menu className="h-5 w-5" /> All Categories <ChevronDown className="ml-auto h-4 w-4" /></button>
@@ -59,9 +60,9 @@ export function Navbar() {
           <nav className="ml-7 flex items-center gap-7">{storeMainLinks.map(([label, href]) => <a key={label} href={href} className="text-[13px] font-semibold uppercase tracking-wide text-white/95 hover:text-white">{label}</a>)}</nav>
           <a href={`tel:${siteConfig.displayPhone.replace(/\s/g, "")}`} className="ml-auto flex items-center gap-2 text-[13px] font-semibold"><Phone className="h-4 w-4" /> Hotline: {siteConfig.displayPhone}</a>
         </div>
-        <form onSubmit={submit} className="relative px-4 py-2 md:hidden">
-          <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search for products" className="h-10 w-full rounded-full border-0 bg-white pl-4 pr-11 text-sm text-slate-900 outline-none" />
-          <button aria-label="Search" className="absolute right-5 top-2 grid h-10 w-10 place-items-center text-blue-700"><Search className="h-5 w-5" /></button>
+        <form onSubmit={submit} className="relative px-3 pb-3 pt-1 md:hidden">
+          <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search for products" className="h-11 w-full rounded-lg border border-slate-200 bg-white pl-4 pr-12 text-sm text-slate-900 outline-none focus:border-[#8e1f3e]" />
+          <button aria-label="Search" className="absolute right-[18px] top-[10px] grid h-8 w-8 place-items-center rounded-full bg-[#8e1f3e] text-white"><Search className="h-4 w-4" /></button>
         </form>
       </div>
 
