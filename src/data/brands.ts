@@ -65,6 +65,38 @@ export const brands: Brand[] = [
     description: "Practical aesthetic mobile accessories, braided high-wattage charging cables, and gadgets.",
     featured: true,
   },
+  {
+    id: "brand-hp",
+    slug: "hp",
+    name: "HP",
+    logo: "/images/brands/hp.svg",
+    description: "Reliable laptops and computing for home, study and business.",
+    featured: true,
+  },
+  {
+    id: "brand-acer",
+    slug: "acer",
+    name: "Acer",
+    logo: "/images/brands/acer.svg",
+    description: "Value-driven laptops for everyday productivity and learning.",
+    featured: true,
+  },
+  {
+    id: "brand-msi",
+    slug: "msi",
+    name: "MSI",
+    logo: "/images/brands/msi.svg",
+    description: "High-performance gaming and creator laptops.",
+    featured: true,
+  },
+  {
+    id: "brand-toshiba",
+    slug: "toshiba",
+    name: "Toshiba / Dynabook",
+    logo: "/images/brands/toshiba.svg",
+    description: "Durable business laptops built for professionals.",
+    featured: true,
+  },
 ];
 
 export function getBrandBySlug(slug: string): Brand | undefined {

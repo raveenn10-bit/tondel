@@ -149,8 +149,8 @@ export function OurBrands() {
     <section className="px-4 py-6 sm:px-7">
       <div className="mx-auto max-w-[1384px]">
         <SectionTitle title="Our Brands" />
-        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-md border border-slate-200 bg-slate-200 sm:grid-cols-4 lg:grid-cols-8">
-          {brands.filter((b) => b.logo).map((b) => <Link key={b.slug} href={`/brand/${b.slug}`} className="grid h-24 place-items-center bg-white p-5 grayscale transition hover:grayscale-0" title={b.name}><Image src={b.logo as string} alt={b.name} width={120} height={48} className="max-h-10 w-auto object-contain" /></Link>)}
+        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-md border border-slate-200 bg-slate-200 sm:grid-cols-4 lg:grid-cols-6">
+          {brands.filter((b) => b.logo).map((b) => <Link key={b.slug} href={`/brand/${b.slug}`} className="grid h-24 place-items-center bg-white p-5 transition hover:opacity-80" title={b.name}><Image src={b.logo as string} alt={b.name} width={120} height={48} className="max-h-10 w-auto object-contain" /></Link>)}
         </div>
       </div>
     </section>
