@@ -79,7 +79,7 @@ const tiles = [
   ["Bluetooth Speakers", "/category/speakers", "/images/categories/speakers.webp"],
   ["Chargers & Cables", "/category/chargers-cables", "/images/categories/chargers-cables.webp"],
   ["Computer Accessories", "/category/computer-accessories", "/images/categories/computer-accessories.webp"],
-  ["Home Appliances", "/category/home-appliances", "/images/products/midea-digital-air-fryer.webp"],
+  ["Home Appliances", "/category/home-appliances", "/images/categories/home-appliances.webp"],
   ["Tablets & Wearables", "/catalogue#tablets-wearables", "/images/catalogue/tablets-wearables.webp"],
   ["DJI Drones & Creator", "/catalogue#dji-drones", "/images/catalogue/dji-creator.webp"],
   ["Action Cameras", "/catalogue#action-cameras", "/images/catalogue/action-cameras.webp"],
@@ -119,10 +119,10 @@ export function WideBanner({ src, alt, href }: { src: string; alt: string; href:
 }
 
 const catBanners = [
-  ["Earbuds", "/category/audio", "/images/categories/audio.webp", "bg-sky-50"],
-  ["Headphones", "/category/audio", "/images/banners/tondel-audio-campaign.webp", "bg-slate-900"],
-  ["Smart Watch", "/category/smart-watches", "/images/categories/smart-watches.webp", "bg-violet-50"],
-  ["Chargers & Power", "/category/chargers-cables", "/images/categories/chargers-cables.webp", "bg-amber-50"],
+  ["Earbuds", "/category/audio", "/images/banners/banner-earbuds.webp", "bg-sky-50"],
+  ["Headphones", "/category/audio", "/images/banners/banner-headphones.webp", "bg-slate-900"],
+  ["Smart Watch", "/category/smart-watches", "/images/banners/banner-smartwatch.webp", "bg-violet-50"],
+  ["Chargers & Power", "/category/chargers-cables", "/images/banners/banner-power.webp", "bg-amber-50"],
 ] as const;
 
 export function CategoryBanners() {
