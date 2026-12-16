@@ -10,10 +10,10 @@ import { brands } from "@/data/brands";
 import { SectionTitle } from "@/components/home/ProductSection";
 
 const slides = [
-  { image: "/images/banners/tondel-mobile-campaign.webp", eyebrow: "Smartphones & Wearables", title: "Your next mobile upgrade", text: "Apple, Xiaomi, Samsung & Infinix with genuine warranty.", href: "/category/smartphones", cta: "Shop Now", dark: true },
-  { image: "/images/hero/tondel-tech-center.webp", eyebrow: "Laptops & Audio", title: "Built for work and play", text: "Notebooks, headphones and creator tech in one place.", href: "/category/laptops", cta: "Buy Now", dark: true },
-  { image: "/images/banners/tondel-retail-hero.webp", eyebrow: "Smart Choices, Smarter Living", title: "Genuine tech, islandwide", text: "Fast delivery across Sri Lanka with cash on delivery.", href: "/shop", cta: "Shop Now", dark: false },
-  { image: "/images/hero/tondel-home-center.webp", eyebrow: "Home Appliances", title: "Upgrade your everyday", text: "Air fryers, blenders, kettles and more for modern homes.", href: "/category/home-appliances", cta: "Shop Now", dark: true },
+  { image: "/images/banners/tondel-mobile-campaign.webp", eyebrow: "Smartphones & Wearables", title: "Your next mobile upgrade", si: "ඔබේ ඊළඟ ස්මාර්ට් ෆෝන් එක මෙතැනින්", text: "Apple, Xiaomi, Samsung & Infinix with genuine warranty.", href: "/category/smartphones", cta: "Shop Now", dark: true },
+  { image: "/images/hero/tondel-tech-center.webp", eyebrow: "Laptops & Audio", title: "Built for work and play", si: "වැඩට සහ විනෝදයට හොඳම තාක්ෂණය", text: "Notebooks, headphones and creator tech in one place.", href: "/category/laptops", cta: "Buy Now", dark: true },
+  { image: "/images/banners/tondel-retail-hero.webp", eyebrow: "Smart Choices, Smarter Living", title: "Genuine tech, islandwide", si: "මුළු ලංකාවටම ඩිලිවරි", text: "Fast delivery across Sri Lanka with cash on delivery.", href: "/shop", cta: "Shop Now", dark: false },
+  { image: "/images/hero/tondel-home-center.webp", eyebrow: "Home Appliances", title: "Upgrade your everyday", si: "ඔබේ නිවසට ස්මාර්ට් උපකරණ", text: "Air fryers, blenders, kettles and more for modern homes.", href: "/category/home-appliances", cta: "Shop Now", dark: true },
 ];
 
 export function HeroArea() {
@@ -38,6 +38,7 @@ export function HeroArea() {
                 <div className={`relative flex h-full max-w-[60%] flex-col justify-center p-5 sm:px-16 sm:py-10 ${s.dark ? "text-white" : "text-slate-900"}`}>
                   <span className="text-[10px] font-bold uppercase tracking-[.2em] text-blue-400 sm:text-xs">{s.eyebrow}</span>
                   <h1 className="mt-2 text-xl font-extrabold leading-tight sm:text-4xl lg:text-[44px]">{s.title}</h1>
+                  <p className={`mt-1 text-[13px] font-semibold sm:text-lg ${s.dark ? "text-rose-200" : "text-[#8e1f3e]"}`}>{s.si}</p>
                   <p className={`mt-2 hidden text-sm sm:block ${s.dark ? "text-white/80" : "text-slate-600"}`}>{s.text}</p>
                   <Link href={s.href} tabIndex={idx === i ? 0 : -1} className="mt-4 w-fit rounded-full bg-blue-700 px-5 py-2 text-xs font-bold uppercase text-white hover:bg-blue-800 sm:mt-6 sm:px-7 sm:py-3 sm:text-sm">{s.cta}</Link>
                 </div>
@@ -54,11 +55,11 @@ export function HeroArea() {
 }
 
 const trust = [
-  [Truck, "Fast Islandwide Delivery", "Delivered within 1–3 working days"],
-  [ThumbsUp, "Customer Satisfaction", "Friendly WhatsApp support"],
-  [CreditCard, "Secure Payments", "Cash on delivery & bank transfer"],
-  [Award, "Best Quality", "100% genuine products"],
-  [ShieldCheck, "Warranty", "Seller / company warranty"],
+  [Truck, "Fast Islandwide Delivery", "දින 1–3 ඇතුළත දිවයින පුරා ඩිලිවරි"],
+  [ThumbsUp, "Customer Satisfaction", "WhatsApp හරහා ඉක්මන් සහාය"],
+  [CreditCard, "Secure Payments", "Cash on delivery සහ බැංකු ගෙවීම්"],
+  [Award, "Best Quality", "100% ඔරිජිනල් භාණ්ඩ"],
+  [ShieldCheck, "Warranty", "වගකීම් සහතිකය සහිතව"],
 ] as const;
 
 export function TrustBadges() {
@@ -74,22 +75,22 @@ export function TrustBadges() {
 }
 
 const tiles = [
-  ["Smartphones", "/category/smartphones", "/images/categories/smartphones.webp"],
-  ["Laptops", "/category/laptops", "/images/catalogue/laptops-computers.webp"],
-  ["Smart Watches", "/category/smart-watches", "/images/categories/smart-watches.webp"],
-  ["Earbuds & Headphones", "/category/audio", "/images/categories/audio.webp"],
-  ["Bluetooth Speakers", "/category/speakers", "/images/categories/speakers.webp"],
-  ["Chargers & Cables", "/category/chargers-cables", "/images/categories/chargers-cables.webp"],
-  ["Computer Accessories", "/category/computer-accessories", "/images/categories/computer-accessories.webp"],
-  ["Home Appliances", "/category/home-appliances", "/images/categories/home-appliances.webp"],
-  ["Tablets & Wearables", "/catalogue#tablets-wearables", "/images/catalogue/tablets-wearables.webp"],
-  ["DJI Drones & Creator", "/catalogue#dji-drones", "/images/catalogue/dji-creator.webp"],
-  ["Action Cameras", "/catalogue#action-cameras", "/images/catalogue/action-cameras.webp"],
-  ["CCTV & Security", "/catalogue#cctv-security", "/images/catalogue/cctv-security.webp"],
-  ["Printers & Scanners", "/catalogue#printers-scanners", "/images/catalogue/printers-scanners.webp"],
-  ["Networking", "/catalogue#networking", "/images/catalogue/networking.webp"],
-  ["Power & Backup", "/catalogue#power-products", "/images/catalogue/power-products.webp"],
-  ["Special Offers", "/offers", "/images/categories/offers.webp"],
+  ["Smartphones", "/category/smartphones", "/images/categories/smartphones.webp", "ස්මාර්ට් ෆෝන්"],
+  ["Laptops", "/category/laptops", "/images/catalogue/laptops-computers.webp", "ලැප්ටොප්"],
+  ["Smart Watches", "/category/smart-watches", "/images/categories/smart-watches.webp", "ස්මාර්ට් ඔරලෝසු"],
+  ["Earbuds & Headphones", "/category/audio", "/images/categories/audio.webp", "ඉයර්බඩ්ස් / හෙඩ්ෆෝන්"],
+  ["Bluetooth Speakers", "/category/speakers", "/images/categories/speakers.webp", "බ්ලූටූත් ස්පීකර්"],
+  ["Chargers & Cables", "/category/chargers-cables", "/images/categories/chargers-cables.webp", "චාජර් සහ කේබල්"],
+  ["Computer Accessories", "/category/computer-accessories", "/images/categories/computer-accessories.webp", "පරිගණක උපාංග"],
+  ["Home Appliances", "/category/home-appliances", "/images/categories/home-appliances.webp", "ගෘහ උපකරණ"],
+  ["Tablets & Wearables", "/catalogue#tablets-wearables", "/images/catalogue/tablets-wearables.webp", "ටැබ්ලට් සහ වෙයාරබල්ස්"],
+  ["DJI Drones & Creator", "/catalogue#dji-drones", "/images/catalogue/dji-creator.webp", "ඩ්‍රෝන් සහ ක්‍රියේටර්"],
+  ["Action Cameras", "/catalogue#action-cameras", "/images/catalogue/action-cameras.webp", "ඇක්ෂන් කැමරා"],
+  ["CCTV & Security", "/catalogue#cctv-security", "/images/catalogue/cctv-security.webp", "CCTV ආරක්ෂක පද්ධති"],
+  ["Printers & Scanners", "/catalogue#printers-scanners", "/images/catalogue/printers-scanners.webp", "ප්‍රින්ටර් සහ ස්කෑනර්"],
+  ["Networking", "/catalogue#networking", "/images/catalogue/networking.webp", "නෙට්වර්කිං"],
+  ["Power & Backup", "/catalogue#power-products", "/images/catalogue/power-products.webp", "බැටරි සහ බලශක්ති"],
+  ["Special Offers", "/offers", "/images/categories/offers.webp", "විශේෂ දීමනා"],
 ] as const;
 
 export function TrendingCategories() {
@@ -98,10 +99,11 @@ export function TrendingCategories() {
       <div className="mx-auto max-w-[1384px]">
         <SectionTitle title="Top Trending Categories" />
         <div className="scrollbar-none -mx-3 flex snap-x snap-mandatory gap-3 overflow-x-auto px-3 sm:mx-0 sm:px-0 lg:grid lg:grid-cols-8 lg:gap-5 lg:overflow-visible">
-          {tiles.map(([name, href, img]) => (
+          {tiles.map(([name, href, img, si]) => (
             <Link key={name} href={href} className="group flex w-[38%] shrink-0 snap-start flex-col items-center text-center sm:w-[22%] lg:w-auto">
               <span className="relative block aspect-square w-full overflow-hidden rounded-full bg-[#f1f1f3] ring-1 ring-slate-100 transition group-hover:ring-2 group-hover:ring-[#8e1f3e]"><Image src={img} alt="" fill className="object-cover transition duration-500 group-hover:scale-110" sizes="(max-width:640px) 40vw, 160px" /></span>
               <span className="mt-2.5 line-clamp-2 text-[13px] font-semibold leading-4 text-slate-800 group-hover:text-[#8e1f3e]">{name}</span>
+              <span className="mt-0.5 text-[11px] leading-4 text-slate-500">{si}</span>
             </Link>
           ))}
         </div>
@@ -112,47 +114,83 @@ export function TrendingCategories() {
 
 export function HeroPromos() {
   const items = [
-    ["/images/banners/tondel-audio-campaign.webp", "Headphones and speakers", "/category/audio"],
-    ["/images/banners/tondel-appliance-campaign.webp", "Home appliances", "/category/home-appliances"],
-    ["/images/banners/tondel-ai-electronics.webp", "All electronics", "/shop"],
+    ["/images/banners/tondel-audio-campaign.webp", "Sound that moves you", "ඔබව සොලවන හඬ", "/category/audio"],
+    ["/images/banners/tondel-appliance-campaign.webp", "Smart home appliances", "ස්මාර්ට් ගෘහ උපකරණ", "/category/home-appliances"],
+    ["/images/banners/tondel-ai-electronics.webp", "Everything tech", "සියලුම ඉලෙක්ට්‍රොනික භාණ්ඩ", "/shop"],
   ] as const;
   return (
     <section className="px-3 pt-3 sm:px-7 sm:pt-5">
       <div className="mx-auto grid max-w-[1384px] gap-3 md:grid-cols-3 md:gap-5">
-        {items.map(([src, alt, href]) => <Link key={src} href={href} className="group relative block aspect-[16/8] overflow-hidden rounded-xl"><Image src={src} alt={alt} fill className="object-cover transition duration-500 group-hover:scale-[1.03]" sizes="(max-width:768px) 100vw, 33vw" /></Link>)}
+        {items.map(([src, en, si, href]) => (
+          <Link key={src} href={href} className="group relative block aspect-[16/8] overflow-hidden rounded-xl">
+            <Image src={src} alt={en} fill className="object-cover transition duration-500 group-hover:scale-[1.03]" sizes="(max-width:768px) 100vw, 33vw" />
+            <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/25 to-transparent" />
+            <div className="relative flex h-full max-w-[65%] flex-col justify-center p-4 text-white sm:p-5">
+              <b className="text-lg font-extrabold leading-tight sm:text-xl">{en}</b>
+              <span className="mt-1 text-[13px] font-semibold text-rose-200">{si}</span>
+              <span className="mt-3 w-fit rounded-md bg-[#8e1f3e] px-3 py-1.5 text-[11px] font-semibold uppercase">Shop Now</span>
+            </div>
+          </Link>
+        ))}
       </div>
     </section>
   );
 }
 
-export function WideBanner({ src, alt, href }: { src: string; alt: string; href: string }) {
+export function PromoCards() {
+  const cards = [
+    ["Mega Discounts", "මෙගා වට්ටම්", "/offers"],
+    ["Below Rs.10,000", "රු. 10,000ට අඩු", "/shop"],
+    ["Below Rs.50,000", "රු. 50,000ට අඩු", "/shop"],
+    ["New Arrivals", "අලුත්ම භාණ්ඩ", "/shop"],
+  ] as const;
+  return (
+    <section className="px-3 py-3 sm:px-7 sm:py-4">
+      <div className="relative mx-auto aspect-[3/1] max-w-[1384px] overflow-hidden rounded-xl">
+        <Image src="/images/banners/tondel-promo-categories.webp" alt="TONDEL promotions" fill className="object-cover" sizes="(max-width:1440px) 100vw, 1384px" />
+        <div className="absolute inset-0 grid grid-cols-4">
+          {cards.map(([en, si, href]) => (
+            <Link key={en} href={href} className="flex flex-col items-center justify-end pb-[6%] text-center text-white transition hover:bg-white/10">
+              <b className="rounded bg-black/45 px-1.5 text-[10px] font-extrabold leading-4 sm:px-3 sm:text-base sm:leading-6 lg:text-xl">{en}</b>
+              <span className="mt-0.5 rounded bg-black/35 px-1.5 text-[9px] font-semibold leading-4 sm:text-sm">{si}</span>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function WideBanner({ src, alt, href, title, si, left }: { src: string; alt: string; href: string; title?: string; si?: string; left?: string }) {
   return (
     <section className="px-3 py-3 sm:px-7 sm:py-4">
       <Link href={href} className="group relative mx-auto block aspect-[3/1] max-w-[1384px] overflow-hidden rounded-xl">
         <Image src={src} alt={alt} fill className="object-cover transition duration-500 group-hover:scale-[1.02]" sizes="(max-width:1440px) 100vw, 1384px" />
+        {title && <div className="absolute inset-y-0 left-0 flex w-[34%] flex-col justify-center pl-[4%] text-white"><span className="text-[9px] font-semibold uppercase tracking-[.15em] text-rose-200 sm:text-sm">{left}</span><b className="text-base font-extrabold leading-tight sm:text-3xl lg:text-4xl">{title}</b></div>}
+        {si && <div className="absolute inset-y-0 right-0 flex w-[30%] flex-col items-end justify-center pr-[4%] text-right text-white"><b className="text-[11px] font-bold leading-snug sm:text-xl">{si}</b><span className="mt-1 rounded bg-[#8e1f3e] px-2 py-0.5 text-[9px] font-semibold uppercase sm:mt-3 sm:px-4 sm:py-2 sm:text-sm">Shop Now</span></div>}
       </Link>
     </section>
   );
 }
 
 const catBanners = [
-  ["Earbuds", "/category/audio", "/images/banners/banner-earbuds.webp", "bg-sky-50"],
-  ["Headphones", "/category/audio", "/images/banners/banner-headphones.webp", "bg-slate-900"],
-  ["Smart Watch", "/category/smart-watches", "/images/banners/banner-smartwatch.webp", "bg-violet-50"],
-  ["Chargers & Power", "/category/chargers-cables", "/images/banners/banner-power.webp", "bg-amber-50"],
+  ["Earbuds", "/category/audio", "/images/banners/banner-earbuds.webp", "bg-sky-50", "වයර් රහිත ඉයර්බඩ්ස්"],
+  ["Headphones", "/category/audio", "/images/banners/banner-headphones.webp", "bg-slate-900", "ප්‍රීමියම් හෙඩ්ෆෝන්"],
+  ["Smart Watch", "/category/smart-watches", "/images/banners/banner-smartwatch.webp", "bg-violet-50", "ස්මාර්ට් ඔරලෝසු"],
+  ["Chargers & Power", "/category/chargers-cables", "/images/banners/banner-power.webp", "bg-amber-50", "චාජර් සහ පවර් බැංකු"],
 ] as const;
 
 export function CategoryBanners() {
   return (
     <section className="px-3 py-6 sm:px-7">
       <div className="mx-auto grid max-w-[1384px] grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
-        {catBanners.map(([t, href, img, bg]) => {
+        {catBanners.map(([t, href, img, bg, si]) => {
           const dark = bg === "bg-slate-900";
           return (
             <Link key={t} href={href} className={`group relative flex aspect-[2.2/1] overflow-hidden rounded-xl sm:aspect-[4/3] ${bg}`}>
               <Image src={img} alt="" fill className="object-cover object-right transition duration-500 group-hover:scale-105" sizes="(max-width:1024px) 50vw, 340px" />
               <div className={`absolute inset-0 ${dark ? "bg-gradient-to-r from-black/70 to-transparent" : "bg-gradient-to-r from-white/85 via-white/40 to-transparent"}`} />
-              <div className={`relative flex flex-col justify-end p-4 sm:p-5 ${dark ? "text-white" : "text-slate-900"}`}><b className="text-lg font-extrabold sm:text-xl">{t}</b><span className="mt-1 w-fit rounded-md bg-[#8e1f3e] px-3 py-1.5 text-[11px] font-semibold uppercase text-white">View More</span></div>
+              <div className={`relative flex flex-col justify-end p-4 sm:p-5 ${dark ? "text-white" : "text-slate-900"}`}><b className="text-lg font-extrabold sm:text-xl">{t}</b><span className={`text-[12px] font-semibold ${dark ? "text-rose-200" : "text-[#8e1f3e]"}`}>{si}</span><span className="mt-1 mt-2 w-fit rounded-md bg-[#8e1f3e] px-3 py-1.5 text-[11px] font-semibold uppercase text-white">View More</span></div>
             </Link>
           );
         })}
@@ -175,11 +213,11 @@ export function OurBrands() {
 }
 
 const why = [
-  [Truck, "Islandwide Delivery", "Safe, fast delivery to your doorstep anywhere in Sri Lanka."],
-  [BadgeCheck, "Genuine Quality", "Only original products with invoice and serial verification."],
-  [CreditCard, "Flexible Payments", "Cash on delivery or bank transfer after WhatsApp confirmation."],
-  [ShieldCheck, "Warranty Backed", "Seller or company warranty on eligible products."],
-  [Headset, "Real Support", "Talk to a real person on WhatsApp before and after you buy."],
+  [Truck, "Islandwide Delivery", "ලංකාවේ ඕනෑම තැනකට ආරක්ෂිතව, ඉක්මනින් ඩිලිවරි."],
+  [BadgeCheck, "Genuine Quality", "Invoice සහ serial number සමඟ ඔරිජිනල් භාණ්ඩ පමණයි."],
+  [CreditCard, "Flexible Payments", "WhatsApp තහවුරු කිරීමෙන් පසු Cash on delivery හෝ බැංකු ගෙවීම්."],
+  [ShieldCheck, "Warranty Backed", "සුදුසු භාණ්ඩ සඳහා වගකීම් සහතිකය."],
+  [Headset, "Real Support", "මිලදී ගැනීමට පෙර සහ පසු WhatsApp හරහා සහාය."],
 ] as const;
 
 export function WhyChoose() {
