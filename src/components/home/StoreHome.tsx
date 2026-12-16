@@ -4,8 +4,6 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Award, BadgeCheck, ChevronLeft, ChevronRight, CreditCard, Headset, ShieldCheck, ThumbsUp, Truck } from "lucide-react";
-import { storeNavCategories } from "@/data/store-nav";
-import { CategoryIcon } from "@/components/ui/CategoryIcon";
 import { brands } from "@/data/brands";
 import { SectionTitle } from "@/components/home/ProductSection";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
@@ -17,40 +15,85 @@ const slides = [
   { image: "/images/hero/tondel-home-center.webp", eyebrow: "Home Appliances", title: "Upgrade your everyday", si: "ඔබේ නිවසට ස්මාර්ට් උපකරණ", text: "Air fryers, blenders, kettles and more for modern homes.", href: "/category/home-appliances", cta: "Shop Now", dark: true },
 ];
 
+const DURATION = 7000;
+
 export function HeroArea() {
   const [i, setI] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [touchX, setTouchX] = useState<number | null>(null);
+  const go = (n: number) => setI((n + slides.length) % slides.length);
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = window.setInterval(() => { if (!document.hidden) setI((s) => (s + 1) % slides.length); }, 5500);
-    return () => window.clearInterval(id);
-  }, []);
+    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setTimeout(() => { if (!document.hidden) go(i + 1); }, DURATION);
+    return () => window.clearTimeout(id);
+  }, [i, paused]);
+  const s = slides[i];
+
   return (
-    <section className="px-3 pt-3 sm:px-7 lg:pt-0">
-      <div className="mx-auto flex max-w-[1384px] gap-5">
-        <aside className="hidden w-[260px] shrink-0 border border-t-0 border-slate-200 bg-white py-2 lg:block" aria-label="Categories">
-          {storeNavCategories.map((c) => <Link key={c.label} href={c.href} className="flex items-center gap-3 px-5 py-[9px] text-[13px] text-slate-700 hover:bg-slate-50 hover:text-blue-700"><CategoryIcon name={c.icon} className="h-[18px] w-[18px] text-slate-500" />{c.label}</Link>)}
-        </aside>
-        <div className="relative min-w-0 flex-1 overflow-hidden rounded-xl bg-slate-900 lg:mt-5" aria-roledescription="carousel">
-          <div className="relative aspect-[16/9] sm:aspect-[2.35/1]">
-            {slides.map((s, idx) => (
-              <div key={s.title} className={`absolute inset-0 transition-opacity duration-700 ${idx === i ? "opacity-100" : "pointer-events-none opacity-0"}`} aria-hidden={idx !== i}>
-                <Image src={s.image} alt="" fill priority={idx === 0} className="object-cover object-right" sizes="(max-width:1024px) 100vw, 1100px" />
-                <div className={`absolute inset-0 ${s.dark ? "bg-gradient-to-r from-black/75 via-black/35 to-transparent" : "bg-gradient-to-r from-white/90 via-white/50 to-transparent"}`} />
-                <div className={`relative flex h-full max-w-[60%] flex-col justify-center p-5 sm:px-16 sm:py-10 ${s.dark ? "text-white" : "text-slate-900"}`}>
-                  <span className="text-[10px] font-bold uppercase tracking-[.2em] text-blue-400 sm:text-xs">{s.eyebrow}</span>
-                  <h1 className="mt-2 text-xl font-extrabold leading-tight sm:text-4xl lg:text-[44px]">{s.title}</h1>
-                  <p className={`mt-1 text-[13px] font-semibold sm:text-lg ${s.dark ? "text-rose-200" : "text-[#8e1f3e]"}`}>{s.si}</p>
-                  <p className={`mt-2 hidden text-sm sm:block ${s.dark ? "text-white/80" : "text-slate-600"}`}>{s.text}</p>
-                  <Link href={s.href} tabIndex={idx === i ? 0 : -1} className="mt-4 w-fit rounded-full bg-blue-700 px-5 py-2 text-xs font-bold uppercase text-white hover:bg-blue-800 sm:mt-6 sm:px-7 sm:py-3 sm:text-sm">{s.cta}</Link>
-                </div>
-              </div>
-            ))}
+    <section
+      className="cine relative isolate h-[min(78svh,640px)] overflow-hidden bg-black sm:h-[560px] lg:h-[640px]"
+      aria-roledescription="carousel"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onTouchStart={(e) => setTouchX(e.touches[0].clientX)}
+      onTouchEnd={(e) => { if (touchX === null) return; const d = e.changedTouches[0].clientX - touchX; if (Math.abs(d) > 45) go(i + (d < 0 ? 1 : -1)); setTouchX(null); }}
+    >
+      {slides.map((sl, idx) => (
+        <div key={sl.title} className={`absolute inset-0 transition-opacity duration-[1400ms] ease-out ${idx === i ? "opacity-100" : "opacity-0"}`} aria-hidden={idx !== i}>
+          <div className={`absolute inset-0 ${idx === i ? "cine-kb" : ""}`}>
+            <Image src={sl.image} alt="" fill priority={idx === 0} className="object-cover object-[70%_center] sm:object-right" sizes="100vw" />
           </div>
-          <button aria-label="Previous slide" onClick={() => setI((s) => (s + slides.length - 1) % slides.length)} className="absolute left-2 top-1/2 hidden h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-white/80 text-slate-800 hover:bg-white sm:grid"><ChevronLeft /></button>
-          <button aria-label="Next slide" onClick={() => setI((s) => (s + 1) % slides.length)} className="absolute right-2 top-1/2 hidden h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-white/80 text-slate-800 hover:bg-white sm:grid"><ChevronRight /></button>
-          <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-2">{slides.map((_, idx) => <button key={idx} aria-label={`Slide ${idx + 1}`} onClick={() => setI(idx)} className={`h-2.5 rounded-full transition-all ${idx === i ? "w-7 bg-[#8e1f3e]" : "w-2.5 bg-white/70"}`} />)}</div>
+        </div>
+      ))}
+
+      {/* cinematic grade */}
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_70%_40%,transparent_20%,rgba(0,0,0,.55)_75%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent sm:bg-gradient-to-r sm:from-black/90 sm:via-black/45 sm:to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-black/80 to-transparent sm:h-14" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black to-transparent" />
+      <div className="cine-grain pointer-events-none absolute inset-0 opacity-[.07] mix-blend-overlay" />
+      <div className="pointer-events-none absolute -left-24 top-1/3 h-72 w-72 rounded-full bg-[#8e1f3e]/40 blur-[90px]" />
+
+      {/* copy */}
+      <div className="relative mx-auto flex h-full max-w-[1384px] flex-col justify-end px-5 pb-20 sm:justify-center sm:px-10 sm:pb-0">
+        <div key={i} className="max-w-[560px] text-white">
+          <p className="cine-in flex items-center gap-3 text-[10px] font-bold uppercase tracking-[.35em] text-rose-200 sm:text-xs" style={{ animationDelay: ".15s" }}><span className="h-px w-8 bg-rose-300" />{s.eyebrow}</p>
+          <h1 className="cine-in mt-3 text-[34px] font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-[64px]" style={{ animationDelay: ".35s" }}>{s.title}</h1>
+          <p className="cine-in mt-2 text-base font-semibold text-rose-200 sm:text-xl" style={{ animationDelay: ".55s" }}>{s.si}</p>
+          <p className="cine-in mt-3 max-w-md text-[13px] leading-6 text-white/75 sm:text-[15px]" style={{ animationDelay: ".7s" }}>{s.text}</p>
+          <div className="cine-in mt-6 flex items-center gap-3" style={{ animationDelay: ".9s" }}>
+            <Link href={s.href} className="group relative overflow-hidden rounded-full bg-[#8e1f3e] px-7 py-3 text-[13px] font-bold uppercase tracking-wide text-white shadow-[0_10px_30px_-8px_rgba(142,31,62,.9)]"><span className="relative z-10">{s.cta}</span><span className="absolute inset-0 -translate-x-full bg-white/20 transition duration-500 group-hover:translate-x-0" /></Link>
+            <Link href="/offers" className="rounded-full border border-white/40 px-6 py-3 text-[13px] font-semibold text-white backdrop-blur-sm hover:bg-white/10">View Offers</Link>
+          </div>
         </div>
       </div>
+
+      {/* controls */}
+      <div className="absolute inset-x-0 bottom-5 mx-auto flex max-w-[1384px] items-center gap-4 px-5 sm:bottom-8 sm:px-10">
+        <span className="text-[12px] font-semibold tabular-nums text-white/80">{String(i + 1).padStart(2, "0")}<span className="text-white/40"> / {String(slides.length).padStart(2, "0")}</span></span>
+        <div className="flex flex-1 gap-1.5 sm:max-w-xs">
+          {slides.map((_, idx) => (
+            <button key={idx} aria-label={`Slide ${idx + 1}`} onClick={() => go(idx)} className="h-[3px] flex-1 overflow-hidden rounded-full bg-white/25">
+              <span className={`block h-full bg-white ${idx < i ? "w-full" : idx === i ? (paused ? "w-1/2" : "cine-bar") : "w-0"}`} style={idx === i && !paused ? { animationDuration: `${DURATION}ms` } : undefined} />
+            </button>
+          ))}
+        </div>
+        <div className="hidden gap-2 sm:flex">
+          <button aria-label="Previous slide" onClick={() => go(i - 1)} className="grid h-10 w-10 place-items-center rounded-full border border-white/30 text-white backdrop-blur-sm hover:bg-white/10"><ChevronLeft className="h-5 w-5" /></button>
+          <button aria-label="Next slide" onClick={() => go(i + 1)} className="grid h-10 w-10 place-items-center rounded-full border border-white/30 text-white backdrop-blur-sm hover:bg-white/10"><ChevronRight className="h-5 w-5" /></button>
+        </div>
+      </div>
+
+      <style>{`
+        @keyframes cineKb{from{transform:scale(1.02) translate3d(0,0,0)}to{transform:scale(1.14) translate3d(-2%,-1%,0)}}
+        @keyframes cineIn{from{opacity:0;transform:translateY(22px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+        @keyframes cineBar{from{width:0}to{width:100%}}
+        .cine-kb{animation:cineKb 9s ease-out forwards}
+        .cine-in{opacity:0;animation:cineIn .9s cubic-bezier(.2,.7,.2,1) forwards}
+        .cine-bar{animation:cineBar linear forwards}
+        .cine-grain{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+        @media (prefers-reduced-motion: reduce){.cine *{animation:none!important;opacity:1!important}}
+      `}</style>
     </section>
   );
 }
@@ -113,27 +156,25 @@ export function TrendingCategories() {
   );
 }
 
-export function HeroPromos() {
-  const items = [
-    ["/images/banners/tondel-audio-campaign.webp", "Sound that moves you", "ඔබව සොලවන හඬ", "/category/audio"],
-    ["/images/banners/tondel-appliance-campaign.webp", "Smart home appliances", "ස්මාර්ට් ගෘහ උපකරණ", "/category/home-appliances"],
-    ["/images/banners/tondel-ai-electronics.webp", "Everything tech", "සියලුම ඉලෙක්ට්‍රොනික භාණ්ඩ", "/shop"],
-  ] as const;
+const promos = [
+  ["/images/banners/tondel-audio-campaign.webp", "Sound that moves you", "ඔබව සොලවන හඬ", "/category/audio"],
+  ["/images/banners/tondel-appliance-campaign.webp", "Smart home appliances", "ස්මාර්ට් ගෘහ උපකරණ", "/category/home-appliances"],
+  ["/images/banners/tondel-ai-electronics.webp", "Everything tech", "සියලුම ඉලෙක්ට්‍රොනික භාණ්ඩ", "/shop"],
+] as const;
+
+export function PromoBanner({ index }: { index: 0 | 1 | 2 }) {
+  const [src, en, si, href] = promos[index];
   return (
-    <section className="px-3 pt-3 sm:px-7 sm:pt-5">
-      <div className="mx-auto grid max-w-[1384px] gap-3 md:grid-cols-3 md:gap-5">
-        {items.map(([src, en, si, href]) => (
-          <Link key={src} href={href} className="group relative block aspect-[16/8] overflow-hidden rounded-xl">
-            <Image src={src} alt={en} fill className="object-cover transition duration-500 group-hover:scale-[1.03]" sizes="(max-width:768px) 100vw, 33vw" />
-            <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/25 to-transparent" />
-            <div className="relative flex h-full max-w-[65%] flex-col justify-center p-4 text-white sm:p-5">
-              <b className="text-lg font-extrabold leading-tight sm:text-xl">{en}</b>
-              <span className="mt-1 text-[13px] font-semibold text-rose-200">{si}</span>
-              <span className="mt-3 w-fit rounded-md bg-[#8e1f3e] px-3 py-1.5 text-[11px] font-semibold uppercase">Shop Now</span>
-            </div>
-          </Link>
-        ))}
-      </div>
+    <section className="px-3 py-4 sm:px-7 sm:py-6">
+      <Link href={href} className="group relative mx-auto block aspect-[16/9] max-w-[1384px] overflow-hidden rounded-2xl sm:aspect-[3.2/1]">
+        <Image src={src} alt={en} fill className="object-cover object-right transition duration-[1200ms] group-hover:scale-105" sizes="(max-width:1440px) 100vw, 1384px" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/30 to-transparent" />
+        <div className="relative flex h-full max-w-[60%] flex-col justify-center p-5 text-white sm:p-12">
+          <b className="text-xl font-extrabold leading-tight sm:text-4xl">{en}</b>
+          <span className="mt-1 text-[13px] font-semibold text-rose-200 sm:text-lg">{si}</span>
+          <span className="mt-4 w-fit rounded-full bg-[#8e1f3e] px-5 py-2 text-[11px] font-bold uppercase sm:text-sm">Shop Now</span>
+        </div>
+      </Link>
     </section>
   );
 }
