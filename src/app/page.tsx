@@ -1,6 +1,6 @@
 import { StorefrontV2 } from "@/components/home/StorefrontV2";
 import { ProductSection } from "@/components/home/ProductSection";
-import { CategoryBanners, HeroArea, HeroPromos, PromoCards, OurBrands, TrendingCategories, TrustBadges, WhyChoose, WideBanner } from "@/components/home/StoreHome";
+import { CategoryBanners, ChinaToSriLanka, HeroArea, HeroPromos, PromoCards, OurBrands, TrendingCategories, TrustBadges, WhyChoose, WideBanner } from "@/components/home/StoreHome";
 import { getAllProducts, getFeaturedProducts, getNewArrivals, getProductsByCategory, getSpecialOffers, getTrendingProducts } from "@/data/products";
 
 export default function HomePage() {
@@ -22,6 +22,7 @@ export default function HomePage() {
         <ProductSection title="New Arrivals" viewAllLink="/shop" products={getNewArrivals()} />
         <ProductSection framed title="Hot Deals of the Week" viewAllLink="/offers" products={hot.length ? hot : popular} />
         <CategoryBanners />
+        <ChinaToSriLanka />
         <ProductSection title="Smartphones" viewAllLink="/category/smartphones" products={getProductsByCategory("smartphones")} />
         <ProductSection title="Laptops" viewAllLink="/category/laptops" products={getProductsByCategory("laptops")} />
         <OurBrands />

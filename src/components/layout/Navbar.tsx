@@ -18,7 +18,8 @@ export function Navbar() {
   const { totalCount: wishlistCount } = useWishlist();
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
-  const [tab, setTab] = useState<"menu" | "cats">("menu");
+  const [tab, setTab] = useState<"menu" | "cats">("cats");
+  const [exp, setExp] = useState<string | null>(null);
   const submit = (event: React.FormEvent) => {
     event.preventDefault();
     if (query.trim()) { router.push(`/search?q=${encodeURIComponent(query.trim())}`); setOpen(false); }
@@ -72,12 +73,20 @@ export function Navbar() {
           <aside className="absolute left-0 top-0 h-full w-[300px] overflow-y-auto bg-white shadow-2xl">
             <div className="flex items-center justify-between border-b p-4"><Image src="/images/logo-horizontal.png" alt="TONDEL.LK" width={130} height={36} className="h-9 w-auto" /><button onClick={() => setOpen(false)} aria-label="Close"><X /></button></div>
             <div className="grid grid-cols-2 border-b text-[13px] font-bold uppercase">
-              <button onClick={() => setTab("menu")} className={`py-3 ${tab === "menu" ? "border-b-2 border-blue-700 text-blue-700" : "text-slate-500"}`}>Menu</button>
-              <button onClick={() => setTab("cats")} className={`py-3 ${tab === "cats" ? "border-b-2 border-blue-700 text-blue-700" : "text-slate-500"}`}>Categories</button>
+              <button onClick={() => setTab("cats")} className={`py-3 ${tab === "cats" ? "border-b-2 border-[#8e1f3e] text-[#8e1f3e]" : "text-slate-500"}`}>Categories</button>
+              <button onClick={() => setTab("menu")} className={`py-3 ${tab === "menu" ? "border-b-2 border-[#8e1f3e] text-[#8e1f3e]" : "text-slate-500"}`}>Menu</button>
             </div>
             {tab === "menu"
               ? <nav>{storeMainLinks.map(([label, href]) => <a key={label} onClick={() => setOpen(false)} href={href} className="block border-b border-slate-100 px-5 py-3.5 text-sm font-semibold text-slate-800">{label}</a>)}<a href="/?account=1" className="block border-b border-slate-100 px-5 py-3.5 text-sm font-semibold text-slate-800">Login / Register</a></nav>
-              : <nav>{storeNavCategories.map((c) => <Link key={c.label} onClick={() => setOpen(false)} href={c.href} className="flex items-center gap-3 border-b border-slate-100 px-5 py-3.5 text-sm text-slate-800"><CategoryIcon name={c.icon} className="h-[18px] w-[18px] text-slate-500" />{c.label}</Link>)}</nav>}
+              : <nav>{storeNavCategories.map((c) => (
+                  <div key={c.label} className="border-b border-slate-100">
+                    <div className="flex items-stretch">
+                      <Link onClick={() => setOpen(false)} href={c.href} className={`flex flex-1 items-center gap-3 px-5 py-3.5 text-sm ${exp === c.label ? "font-semibold text-[#8e1f3e]" : "text-slate-800"}`}><CategoryIcon name={c.icon} className="h-[18px] w-[18px] text-slate-500" />{c.label}</Link>
+                      {c.children && <button aria-label={`Show ${c.label} sub categories`} aria-expanded={exp === c.label} onClick={() => setExp(exp === c.label ? null : c.label)} className={`grid w-12 place-items-center transition ${exp === c.label ? "bg-[#8e1f3e] text-white" : "bg-slate-50 text-slate-600"}`}><ChevronDown className={`h-4 w-4 transition-transform ${exp === c.label ? "rotate-180" : ""}`} /></button>}
+                    </div>
+                    {c.children && exp === c.label && <div className="bg-slate-50 py-1">{c.children.map((sc) => <Link key={sc.label} onClick={() => setOpen(false)} href={sc.href} className="block py-2.5 pl-14 pr-5 text-[13px] text-slate-600 hover:text-[#8e1f3e]">{sc.label}</Link>)}</div>}
+                  </div>
+                ))}</nav>}
           </aside>
         </div>
       )}

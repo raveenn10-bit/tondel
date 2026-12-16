@@ -8,6 +8,7 @@ import { storeNavCategories } from "@/data/store-nav";
 import { CategoryIcon } from "@/components/ui/CategoryIcon";
 import { brands } from "@/data/brands";
 import { SectionTitle } from "@/components/home/ProductSection";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 
 const slides = [
   { image: "/images/banners/tondel-mobile-campaign.webp", eyebrow: "Smartphones & Wearables", title: "Your next mobile upgrade", si: "ඔබේ ඊළඟ ස්මාර්ට් ෆෝන් එක මෙතැනින්", text: "Apple, Xiaomi, Samsung & Infinix with genuine warranty.", href: "/category/smartphones", cta: "Shop Now", dark: true },
@@ -227,6 +228,49 @@ export function WhyChoose() {
         <h2 className="text-center text-xl font-extrabold text-white sm:text-2xl">Why Choose <span className="text-rose-300">TONDEL.LK</span></h2>
         <div className="mt-7 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-5">
           {why.map(([Icon, t, d]) => <div key={t} className="text-center"><span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-white/10 text-rose-200 ring-1 ring-white/15"><Icon className="h-7 w-7" strokeWidth={1.5} /></span><b className="mt-3 block text-sm font-bold text-white">{t}</b><p className="mt-1 text-[12px] leading-5 text-rose-50/75">{d}</p></div>)}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const importSteps = [
+  ["01", "Sourced in China", "චීනයේ කර්මාන්තශාලා වලින්"],
+  ["02", "Quality checked", "ගුණාත්මකභාවය පරීක්ෂා කර"],
+  ["03", "Shipped to Sri Lanka", "ශ්‍රී ලංකාවට නැව්ගත කර"],
+  ["04", "Delivered islandwide", "ඔබේ ව්‍යාපාරයට ඩිලිවරි"],
+] as const;
+
+export function ChinaToSriLanka() {
+  const wa = `https://wa.me/94761973186?text=${encodeURIComponent("Hello TONDEL.LK, I would like a wholesale quotation (China → Sri Lanka).")}`;
+  return (
+    <section className="px-3 py-8 sm:px-7 sm:py-10">
+      <div className="mx-auto max-w-[1384px] overflow-hidden rounded-2xl bg-[#3d0c1a] bg-[url(/images/textures/maroon.webp)] bg-cover bg-center text-white">
+        <div className="grid items-center gap-6 p-5 sm:p-10 lg:grid-cols-[1.1fr_1fr]">
+          <div>
+            <p className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[.25em] text-rose-200 sm:text-xs">🇨🇳 China <span className="text-white">→</span> Sri Lanka 🇱🇰</p>
+            <h2 className="mt-3 text-2xl font-extrabold leading-tight sm:text-4xl">Direct import &amp; wholesale supply</h2>
+            <p className="mt-1 text-[15px] font-semibold text-rose-200 sm:text-lg">චීනයේ සිට ශ්‍රී ලංකාවට සෘජු ආනයනය</p>
+            <p className="mt-3 max-w-xl text-[13px] leading-6 text-rose-50/80 sm:text-sm">Phones, laptops, accessories and electronics imported directly for retailers, dealers and businesses across Sri Lanka. Better prices on bulk orders.</p>
+            <div className="mt-4 flex flex-wrap gap-2 text-[11px] font-semibold sm:text-xs">
+              <span className="rounded-full bg-white/10 px-3 py-1.5 ring-1 ring-white/15">Phones &amp; Laptops · MOQ 5</span>
+              <span className="rounded-full bg-white/10 px-3 py-1.5 ring-1 ring-white/15">Accessories · MOQ 25</span>
+              <span className="rounded-full bg-white/10 px-3 py-1.5 ring-1 ring-white/15">Other equipment · on request</span>
+            </div>
+            <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
+              <a href={wa} target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-sm font-bold text-white"><WhatsAppIcon className="h-5 w-5" /> Wholesale quote · 076 197 3186</a>
+              <a href="/?mode=wholesale" className="flex items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-bold text-[#3d0c1a]">Visit Wholesale Store →</a>
+            </div>
+          </div>
+          <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+            {importSteps.map(([n, en, si]) => (
+              <div key={n} className="rounded-xl bg-black/25 p-4 ring-1 ring-white/10 backdrop-blur-sm">
+                <span className="text-2xl font-black text-rose-300/90">{n}</span>
+                <b className="mt-1 block text-sm font-bold">{en}</b>
+                <span className="text-[12px] text-rose-50/75">{si}</span>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
