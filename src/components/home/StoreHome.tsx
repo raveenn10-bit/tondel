@@ -46,7 +46,7 @@ export function HeroArea() {
           </div>
           <button aria-label="Previous slide" onClick={() => setI((s) => (s + slides.length - 1) % slides.length)} className="absolute left-2 top-1/2 hidden h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-white/80 text-slate-800 hover:bg-white sm:grid"><ChevronLeft /></button>
           <button aria-label="Next slide" onClick={() => setI((s) => (s + 1) % slides.length)} className="absolute right-2 top-1/2 hidden h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-white/80 text-slate-800 hover:bg-white sm:grid"><ChevronRight /></button>
-          <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-2">{slides.map((_, idx) => <button key={idx} aria-label={`Slide ${idx + 1}`} onClick={() => setI(idx)} className={`h-2.5 rounded-full transition-all ${idx === i ? "w-7 bg-blue-600" : "w-2.5 bg-white/70"}`} />)}</div>
+          <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-2">{slides.map((_, idx) => <button key={idx} aria-label={`Slide ${idx + 1}`} onClick={() => setI(idx)} className={`h-2.5 rounded-full transition-all ${idx === i ? "w-7 bg-[#8e1f3e]" : "w-2.5 bg-white/70"}`} />)}</div>
         </div>
       </div>
     </section>
@@ -168,10 +168,10 @@ const why = [
 export function WhyChoose() {
   return (
     <section className="px-4 py-8 sm:px-7">
-      <div className="mx-auto max-w-[1384px] rounded-md bg-blue-50 p-6 sm:p-10">
-        <h2 className="text-center text-xl font-extrabold text-slate-900 sm:text-2xl">Why Choose <span className="text-blue-700">TONDEL.LK</span></h2>
+      <div className="mx-auto max-w-[1384px] rounded-md bg-[#4a1020] bg-[url(/images/textures/maroon.webp)] bg-cover bg-center p-6 sm:p-10">
+        <h2 className="text-center text-xl font-extrabold text-white sm:text-2xl">Why Choose <span className="text-rose-300">TONDEL.LK</span></h2>
         <div className="mt-7 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-5">
-          {why.map(([Icon, t, d]) => <div key={t} className="text-center"><span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-white text-blue-700 shadow-sm"><Icon className="h-7 w-7" strokeWidth={1.5} /></span><b className="mt-3 block text-sm font-bold text-slate-900">{t}</b><p className="mt-1 text-[12px] leading-5 text-slate-600">{d}</p></div>)}
+          {why.map(([Icon, t, d]) => <div key={t} className="text-center"><span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-white/10 text-rose-200 ring-1 ring-white/15"><Icon className="h-7 w-7" strokeWidth={1.5} /></span><b className="mt-3 block text-sm font-bold text-white">{t}</b><p className="mt-1 text-[12px] leading-5 text-rose-50/75">{d}</p></div>)}
         </div>
       </div>
     </section>

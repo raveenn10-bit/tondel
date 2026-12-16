@@ -6,7 +6,7 @@ import { ProductCard } from "@/components/products/ProductCard";
 export function SectionTitle({ title, href }: { title: string; href?: string }) {
   return (
     <div className="mb-5 flex items-center justify-between gap-4 border-b border-slate-200">
-      <h2 className="-mb-px border-b-2 border-blue-700 pb-3 text-lg font-bold text-slate-900 sm:text-[22px]">{title}</h2>
+      <h2 className="-mb-px border-b-2 border-[#8e1f3e] pb-3 text-lg font-bold text-slate-900 sm:text-[22px]">{title}</h2>
       {href && <Link href={href} className="flex items-center gap-1 pb-3 text-[13px] font-semibold text-slate-500 hover:text-blue-700">View All <ChevronRight className="h-4 w-4" /></Link>}
     </div>
   );

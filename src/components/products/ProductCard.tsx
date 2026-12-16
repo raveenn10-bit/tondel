@@ -28,7 +28,7 @@ export function ProductCard({ product, className = "" }: { product: Product; the
           <Image src={product.images[0] || "/images/products/placeholder.jpg"} alt={product.name} fill className="object-contain transition duration-500 group-hover:scale-105" sizes="(max-width: 640px) 45vw, 240px" />
         </Link>
         <div className="absolute left-0 top-0 flex flex-col gap-1">
-          {discount && discount > 0 ? <span className="rounded-full bg-blue-700 px-2.5 py-1 text-[11px] font-bold text-white">-{discount}%</span> : null}
+          {discount && discount > 0 ? <span className="rounded-full bg-[#8e1f3e] px-2.5 py-1 text-[11px] font-bold text-white">-{discount}%</span> : null}
           {product.newArrival && <span className="rounded-full bg-emerald-500 px-2.5 py-1 text-[11px] font-bold text-white">New</span>}
           {soldOut && <span className="rounded-full bg-slate-800 px-2.5 py-1 text-[11px] font-bold text-white">Sold out</span>}
         </div>

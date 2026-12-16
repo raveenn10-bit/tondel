@@ -33,6 +33,7 @@ export function Footer() {
   };
   return (
     <footer className="mt-auto bg-[#0b1220] text-slate-300">
+      <div className="h-1 bg-gradient-to-r from-[#3d0c1a] via-[#8e1f3e] to-[#3d0c1a]" />
       <div className="mx-auto grid max-w-[1384px] gap-10 px-4 pb-10 pt-12 sm:px-7 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.3fr]">
         <div>
           <div className="relative h-12 w-44 rounded bg-white p-1.5"><Image src="/images/logo-horizontal.png" alt="TONDEL.LK" fill className="object-contain p-1.5" /></div>
@@ -63,8 +64,8 @@ export function Footer() {
           {done && <p className="mt-2 text-xs text-emerald-400">Thanks! Please send the WhatsApp message to confirm.</p>}
         </div>
       </div>
-      <div className="border-t border-white/10 px-4 pb-24 pt-5 sm:px-7 md:pb-5">
-        <div className="mx-auto flex max-w-[1384px] flex-col items-center justify-between gap-4 text-[12px] text-slate-500 md:flex-row">
+      <div className="bg-[#3d0c1a] bg-[url(/images/textures/maroon.webp)] bg-cover bg-center px-4 pb-24 pt-5 sm:px-7 md:pb-5">
+        <div className="mx-auto flex max-w-[1384px] flex-col items-center justify-between gap-4 text-[12px] text-rose-50/80 md:flex-row">
           <p>© {new Date().getFullYear()} TONDEL.LK — Smart Choices, Smarter Living. All rights reserved.</p>
           <div className="flex flex-wrap justify-center gap-1.5">{paymentMethods.map(([name, src]) => <span key={name} title={name} className="grid h-7 w-12 place-items-center rounded bg-white px-1"><Image src={src} alt={name} width={80} height={40} className="h-5 w-full object-contain" /></span>)}</div>
         </div>
