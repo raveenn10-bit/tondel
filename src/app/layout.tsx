@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Manrope, Plus_Jakarta_Sans, Inter } from "next/font/google";
+import { Manrope, Plus_Jakarta_Sans, Inter, Dancing_Script } from "next/font/google";
+import { IntroSplash } from "@/components/ui/IntroSplash";
 import "./globals.css";
 import { CartProvider } from "@/context/CartContext";
 import { WishlistProvider } from "@/context/WishlistContext";
@@ -26,6 +27,13 @@ const plusJakarta = Plus_Jakarta_Sans({
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
+  display: "swap",
+});
+
+const script = Dancing_Script({
+  subsets: ["latin"],
+  weight: ["700"],
+  variable: "--font-script",
   display: "swap",
 });
 
@@ -68,9 +76,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${manrope.variable} ${plusJakarta.variable} ${inter.variable}`}
+      className={`${manrope.variable} ${plusJakarta.variable} ${inter.variable} ${script.variable}`}
     >
       <body className="bg-[#f5f7fb] text-slate-900 min-h-screen flex flex-col font-sans selection:bg-blue-600 selection:text-white">
+        <IntroSplash />
         <CartProvider>
           <WishlistProvider>
             <AnnouncementBar />
